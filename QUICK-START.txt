@@ -1,0 +1,117 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                     MONITORSTWO LAB - QUICK START CARD                       ║
+║                         (Local Setup - No VM)                                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🚀 START THE LAB                                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    cd /home/ozuna/Labs/htb-monitorstwo-lab/lab
+    ./start-lab.sh
+
+    Wait 60 seconds, then browse to: http://127.0.0.1:8080/cacti/
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🎯 ATTACK PATH (10 Phases)                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    Phase 1  → Port scanning & enumeration
+    Phase 2  → Default credentials (admin:admin)
+    Phase 3  → CVE-2022-46169 RCE exploit
+    Phase 4  → Container discovery
+    Phase 5  → SUID capsh privilege escalation → Container root
+    Phase 6  → Database credential harvesting
+    Phase 7  → Hash cracking (funkymonkey)
+    Phase 8  → SSH access as marcus
+    Phase 9  → CVE-2021-41091 Docker escape → Host root
+    Phase 10 → Victory! 🎉
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 📚 DOCUMENTATION (Read in Order)                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    1. README.md                    Overview & setup options
+    2. LOCAL-SETUP-GUIDE.md        Complete walkthrough with explanations
+    3. CHEAT-SHEET.md              Quick command reference
+    4. FAQ-TROUBLESHOOTING.md      Problem solving
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ ⚡ ESSENTIAL COMMANDS                                                         │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    Start Lab:      cd lab && ./start-lab.sh
+    Stop Lab:       docker compose down
+    Restart:        docker compose restart
+    View Logs:      docker compose logs -f
+    Check Status:   docker compose ps
+    
+    Access:         http://127.0.0.1:8080/cacti/
+    Credentials:    admin / admin
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🔑 KEY CREDENTIALS                                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    Cacti Web:      admin / admin
+    Database:       root / root_cacti
+    Marcus SSH:     marcus / funkymonkey (after cracking)
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🛠️ REQUIRED TOOLS                                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    Install all:
+    sudo apt install -y nmap netcat hashcat mysql-client git python3 curl
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ ⚠️ SAFETY REMINDERS                                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    ✓ Only accessible from 127.0.0.1 (localhost)
+    ✓ Shut down when not practicing
+    ✓ Contains REAL vulnerabilities
+    ✗ NEVER expose to external networks
+    ✗ NEVER run on production systems
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🎓 LEARNING TIPS                                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    1. Read the guide BEFORE starting (understand the "why")
+    2. Take notes as you go
+    3. Try to solve WITHOUT copy-paste first
+    4. Stuck? Check FAQ-TROUBLESHOOTING.md
+    5. Completed? Do it again without the guide!
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🐛 QUICK TROUBLESHOOTING                                                     │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    Can't connect to web:        docker compose logs cacti
+    DB issues:                   docker compose restart db && sleep 30
+    Lost shell:                  docker exec -it $(docker ps -q) /bin/bash
+    Port conflict:               Change 8080 in docker-compose.yml
+    Hash won't crack:            Verify rockyou.txt exists, use --force
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ ⏱️ TIME ESTIMATES                                                            │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    Setup:          5-10 minutes
+    First solve:    2-3 hours (learning mode)
+    Repeat solve:   30-60 minutes (practice mode)
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 📞 NEXT STEPS                                                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    👉 Open: LOCAL-SETUP-GUIDE.md
+    👉 Start from Phase 1: Reconnaissance
+    👉 Follow step-by-step with EXPLANATIONS
+    👉 Build understanding, not just muscle memory!
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  Ready to hack? cd lab && ./start-lab.sh                                     ║
+║  Happy Learning! 🚀                                                          ║
+╚══════════════════════════════════════════════════════════════════════════════╝
