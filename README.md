@@ -8,14 +8,43 @@
 
 A complete penetration testing lab replicating HackTheBox MonitorsTwo. Practice web exploitation, container escapes, and privilege escalation in a safe, isolated environment.
 
+## 🎓 Purpose & Learning Objectives
+
+This lab is designed for **cybersecurity students, ethical hackers, and security professionals** to gain hands-on experience with real-world attack vectors in a controlled environment. Perfect for:
+
+- **Security Training** - Practice offensive security techniques safely
+- **CTF Preparation** - Build skills for capture-the-flag competitions
+- **Skill Development** - Learn container security and exploitation chains
+- **Team Workshops** - Run guided penetration testing sessions
+- **Interview Prep** - Demonstrate practical offensive security knowledge
+
+**Why This Lab?**
+- ✅ **Realistic Environment** - Mirrors production vulnerabilities
+- ✅ **Complete Attack Chain** - From reconnaissance to full compromise
+- ✅ **Self-Contained** - Runs entirely on Docker, no cloud needed
+- ✅ **Repeatable** - Reset and practice multiple times
+- ✅ **Educational Focus** - Detailed walkthrough included
+
 ---
 
 ## 🎯 What You'll Learn
 
+**Complete Attack Chain:**
+```
+Reconnaissance → Web Exploitation → Container Root → Database Access → 
+Credential Cracking → Lateral Movement → Container Escape → Host Root
+```
+
+**Skills & Techniques:**
 - **Web Exploitation** - CVE-2022-46169 (Cacti RCE)
 - **Container Escape** - SUID exploitation & Docker CVE-2021-41091
 - **Privilege Escalation** - Database enumeration & credential cracking
-- **Full System Compromise** - Web shell to host root
+- **Network Pivoting** - Container-to-host exploitation
+- **Full System Compromise** - Web shell to host root access
+
+**Real-World CVEs:**
+- CVE-2022-46169: Cacti ≤ 1.2.22 Unauthenticated RCE
+- CVE-2021-41091: Docker < 20.10.9 Privilege Escalation
 
 **🏁 Capture 2 CSEC flags!** | **📖 Full walkthrough:** [CHEAT-SHEET.md](CHEAT-SHEET.md)
 
