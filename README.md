@@ -40,22 +40,25 @@ sudo systemctl enable docker
 
 ### Deploy Lab
 
-**Option 1: Simulated Mode (Recommended)**
+**Windows:**
+```cmd
+cd C:\path\to\monitorstwo-csec-lab
+.\scripts\windows\deploy-lab-simulated.bat
+```
+
+**Linux:**
 ```bash
 cd /path/to/monitorstwo-csec-lab
-sudo ./scripts/deploy-lab-simulated.sh
+sudo ./scripts/linux/deploy-lab-simulated.sh
 ```
-✅ Works with **any Docker version** (20.x, 28.x, etc.)  
-✅ No system-wide changes  
-✅ Safe for any environment
 
-**Option 2: Vulnerable Docker Mode (Advanced)**
-```bash
-sudo ./scripts/deploy-lab-vulnerable.sh
-```
-⚠️ Downgrades Docker to vulnerable 20.10.8  
-⚠️ System-wide change, requires reboot  
-⚠️ Use only on dedicated lab machines
+✅ **Simulated Mode** (Recommended)
+- Works with **any Docker version** (20.x, 28.x, etc.)
+- No system-wide changes
+- Safe for any environment
+- Functionally identical to vulnerable mode
+
+⚠️ **Note:** Vulnerable Docker mode (deploy-lab-vulnerable) is **Linux-only** and requires system-wide Docker downgrade. Not available for Windows.
 
 ### Wait for Initialization
 The script will:
@@ -114,21 +117,45 @@ Crack Hash → SSH → Docker Escape → Host Root
 ## 🔧 Lab Management
 
 ### Start Lab (After Deployment)
-```bash
-sudo ./scripts/start-lab.sh
+
+**Windows:**
+```cmd
+.\scripts\windows\start-lab.bat
 ```
+
+**Linux:**
+```bash
+sudo ./scripts/linux/start-lab.sh
+```
+
 Starts the containers if they were stopped.
 
 ### Stop Lab
-```bash
-sudo ./scripts/stop-lab.sh
+
+**Windows:**
+```cmd
+.\scripts\windows\stop-lab.bat
 ```
+
+**Linux:**
+```bash
+sudo ./scripts/linux/stop-lab.sh
+```
+
 Stops containers without removing them (data preserved).
 
 ### Reset Lab (Between Users/Attempts)
-```bash
-sudo ./scripts/reset-lab.sh
+
+**Windows:**
+```cmd
+.\scripts\windows\reset-lab.bat
 ```
+
+**Linux:**
+```bash
+sudo ./scripts/linux/reset-lab.sh
+```
+
 Regenerates flags and resets container state without rebuilding.
 
 ### View Logs (Troubleshooting)
@@ -141,6 +168,30 @@ sudo docker-compose -f lab/docker-compose.yml logs -f db
 ```
 
 ### Common Issues
+
+**Windows-Specific:**
+
+**Docker Desktop not starting:**
+- Enable WSL2 in Windows Features
+- Update Docker Desktop to latest version
+- Ensure virtualization is enabled in BIOS
+
+**Scripts won't run:**
+- Run Command Prompt or PowerShell as Administrator
+- Navigate to the scripts folder: `cd C:\path\to\monitorstwo-csec-lab\scripts\windows`
+- Double-click the .bat file or run from command line
+
+**Can't connect to web interface:**
+```cmd
+REM Check containers are running
+docker ps
+
+REM Restart containers
+cd lab
+docker-compose restart
+```
+
+**Linux-Specific:**
 
 **Can't connect to web interface:**
 ```bash
@@ -163,14 +214,27 @@ cd lab && sudo docker-compose restart
 
 ## 🔐 Technical Details
 
-### Two Deployment Modes
+### Cross-Platform Support
 
-| Mode | Docker Version | Safety | Realism |
-|------|----------------|--------|---------|
-| **Simulated** | Any (20.x, 28.x) | ✅ No system changes | Functionally identical |
-| **Vulnerable** | Downgrade to 20.10.8 | ⚠️ System-wide | Authentic CVE |
+| Platform | Deployment | Scripts Format | Requirements |
+|----------|------------|----------------|--------------|
+| **Windows** | Simulated only | .bat files | Docker Desktop, WSL2 |
+| **Linux** | Simulated + Vulnerable | .sh files | Docker, Docker Compose |
 
-Both modes teach the same techniques. Simulated is recommended for most users.
+**Why Simulated Mode for Windows?**
+- Docker on Windows runs in WSL2 (Linux VM)
+- Native Docker downgrade not applicable
+- Simulated mode teaches identical techniques
+- Safer for educational environments
+
+### Deployment Modes
+
+| Mode | Docker Version | Platforms | Safety | Realism |
+|------|----------------|-----------|--------|---------|
+| **Simulated** | Any (20.x, 28.x) | Windows + Linux | ✅ No system changes | Functionally identical |
+| **Vulnerable** | Downgrade to 20.10.8 | Linux only | ⚠️ System-wide | Authentic CVE |
+
+Both modes teach the same exploitation techniques.
 
 ### Credentials Reference
 
@@ -190,11 +254,17 @@ Both modes teach the same techniques. Simulated is recommended for most users.
 ├── LICENSE                       # Educational use license
 ├── .gitignore                    # Git exclusions
 ├── scripts/                      # Deployment and management scripts
-│   ├── deploy-lab-simulated.sh   # Safe deployment (any Docker)
-│   ├── deploy-lab-vulnerable.sh  # Vulnerable Docker deployment
-│   ├── start-lab.sh              # Start containers after deployment
-│   ├── stop-lab.sh               # Stop containers
-│   └── reset-lab.sh              # Reset flags between attempts
+│   ├── windows/                  # Windows batch scripts (.bat)
+│   │   ├── deploy-lab-simulated.bat
+│   │   ├── start-lab.bat
+│   │   ├── stop-lab.bat
+│   │   └── reset-lab.bat
+│   └── linux/                    # Linux shell scripts (.sh)
+│       ├── deploy-lab-simulated.sh
+│       ├── deploy-lab-vulnerable.sh (Linux only)
+│       ├── start-lab.sh
+│       ├── stop-lab.sh
+│       └── reset-lab.sh
 └── lab/
     ├── docker-compose.yml        # Container orchestration
     ├── cacti/                    # Cacti Dockerfile and configs
