@@ -4,8 +4,10 @@
 
 # Lab artifacts
 lab/volumes/
-lab/backups/*.sql
 lab/backups/*.tar
+
+# Keep the database SQL (contains marcus user)
+# lab/backups/monitorstwo-database.sql is INCLUDED
 
 # Temporary files
 *.tmp
@@ -27,4 +29,5 @@ Thumbs.db
 # Backup files
 *.bak
 *.backup
+
 

@@ -9,6 +9,9 @@ services:
     restart: unless-stopped
 
   cacti:
+    build:
+      context: ./cacti
+      dockerfile: Dockerfile
     image: lab-cacti-portable:1.2.22
     depends_on:
       - db
