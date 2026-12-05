@@ -43,7 +43,7 @@ sudo systemctl enable docker
 **Option 1: Simulated Mode (Recommended)**
 ```bash
 cd /path/to/monitorstwo-csec-lab
-sudo ./deploy-lab-simulated.sh
+sudo ./scripts/deploy-lab-simulated.sh
 ```
 ✅ Works with **any Docker version** (20.x, 28.x, etc.)  
 ✅ No system-wide changes  
@@ -51,7 +51,7 @@ sudo ./deploy-lab-simulated.sh
 
 **Option 2: Vulnerable Docker Mode (Advanced)**
 ```bash
-sudo ./deploy-lab-vulnerable.sh
+sudo ./scripts/deploy-lab-vulnerable.sh
 ```
 ⚠️ Downgrades Docker to vulnerable 20.10.8  
 ⚠️ System-wide change, requires reboot  
@@ -115,19 +115,19 @@ Crack Hash → SSH → Docker Escape → Host Root
 
 ### Start Lab (After Deployment)
 ```bash
-sudo ./start-lab.sh
+sudo ./scripts/start-lab.sh
 ```
 Starts the containers if they were stopped.
 
 ### Stop Lab
 ```bash
-sudo ./stop-lab.sh
+sudo ./scripts/stop-lab.sh
 ```
 Stops containers without removing them (data preserved).
 
 ### Reset Lab (Between Users/Attempts)
 ```bash
-sudo ./reset-lab.sh
+sudo ./scripts/reset-lab.sh
 ```
 Regenerates flags and resets container state without rebuilding.
 
@@ -189,12 +189,12 @@ Both modes teach the same techniques. Simulated is recommended for most users.
 ├── CHEAT-SHEET.md                # Complete exploitation walkthrough
 ├── LICENSE                       # Educational use license
 ├── .gitignore                    # Git exclusions
-├── deploy-lab-simulated.sh       # Safe deployment (any Docker)
-├── deploy-lab-vulnerable.sh      # Vulnerable Docker deployment
-├── start-lab.sh                  # Start containers after deployment
-├── stop-lab.sh                   # Stop containers
-├── reset-lab.sh                  # Reset flags between attempts
-├── optional-vulnerable-docker.sh # Standalone Docker downgrade
+├── scripts/                      # Deployment and management scripts
+│   ├── deploy-lab-simulated.sh   # Safe deployment (any Docker)
+│   ├── deploy-lab-vulnerable.sh  # Vulnerable Docker deployment
+│   ├── start-lab.sh              # Start containers after deployment
+│   ├── stop-lab.sh               # Stop containers
+│   └── reset-lab.sh              # Reset flags between attempts
 └── lab/
     ├── docker-compose.yml        # Container orchestration
     ├── cacti/                    # Cacti Dockerfile and configs
