@@ -113,17 +113,23 @@ Crack Hash → SSH → Docker Escape → Host Root
 
 ## 🔧 Lab Management
 
-### Reset Lab (Between Attempts)
+### Start Lab (After Deployment)
+```bash
+sudo ./start-lab.sh
+```
+Starts the containers if they were stopped.
+
+### Stop Lab
+```bash
+sudo ./stop-lab.sh
+```
+Stops containers without removing them (data preserved).
+
+### Reset Lab (Between Users/Attempts)
 ```bash
 sudo ./reset-lab.sh
 ```
 Regenerates flags and resets container state without rebuilding.
-
-### Stop Lab
-```bash
-cd lab
-sudo docker-compose down
-```
 
 ### View Logs (Troubleshooting)
 ```bash
@@ -185,6 +191,8 @@ Both modes teach the same techniques. Simulated is recommended for most users.
 ├── .gitignore                    # Git exclusions
 ├── deploy-lab-simulated.sh       # Safe deployment (any Docker)
 ├── deploy-lab-vulnerable.sh      # Vulnerable Docker deployment
+├── start-lab.sh                  # Start containers after deployment
+├── stop-lab.sh                   # Stop containers
 ├── reset-lab.sh                  # Reset flags between attempts
 ├── optional-vulnerable-docker.sh # Standalone Docker downgrade
 └── lab/
