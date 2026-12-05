@@ -64,17 +64,28 @@ Credential Cracking → Lateral Movement → Container Escape → Host Root
 
 ### Deploy Lab
 
-**Windows:**
+**Windows (Simulated Mode Only):**
 ```cmd
 cd C:\path\to\monitorstwo-csec-lab
 .\scripts\windows\deploy-lab-simulated.bat
 ```
+✅ Works with any Docker version  
+✅ Teaches identical techniques  
+⚠️ Vulnerable mode not available on Windows (Docker runs in WSL2)
 
-**Linux:**
+**Linux (Both Modes Available):**
+
+*Simulated (Recommended):*
 ```bash
 cd /path/to/monitorstwo-csec-lab
 sudo ./scripts/linux/deploy-lab-simulated.sh
 ```
+
+*Vulnerable (Advanced):*
+```bash
+sudo ./scripts/linux/deploy-lab-vulnerable.sh
+```
+⚠️ Downgrades Docker to 20.10.8 system-wide
 
 ### Access Lab
 - **URL:** http://localhost:8080/cacti/
@@ -123,7 +134,17 @@ docker-compose restart  # Windows: without sudo
 ├── LICENSE                       # Educational use terms
 ├── scripts/
 │   ├── windows/                  # Windows batch scripts (.bat)
+│   │   ├── deploy-lab-simulated.bat
+│   │   ├── deploy-lab-vulnerable.bat (redirects to simulated)
+│   │   ├── start-lab.bat
+│   │   ├── stop-lab.bat
+│   │   └── reset-lab.bat
 │   └── linux/                    # Linux shell scripts (.sh)
+│       ├── deploy-lab-simulated.sh
+│       ├── deploy-lab-vulnerable.sh
+│       ├── start-lab.sh
+│       ├── stop-lab.sh
+│       └── reset-lab.sh
 └── lab/
     ├── docker-compose.yml        # Container orchestration
     ├── cacti/                    # Cacti Dockerfile & configs
