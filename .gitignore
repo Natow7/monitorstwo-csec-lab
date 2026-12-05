@@ -1,33 +1,30 @@
 # Flag files (regenerated on deployment)
-current-flags.txt
+/opt/csec-lab/
+*.txt
 
-# Docker volumes
+# Lab artifacts
 lab/volumes/
+lab/backups/*.sql
+lab/backups/*.tar
 
 # Temporary files
 *.tmp
 *.swp
 *~
-.DS_Store
 
 # Logs
 *.log
-lab/*.log
 
-# Package files
-*.tar.gz
-*.zip
+# OS files
+.DS_Store
+Thumbs.db
 
 # IDE files
 .vscode/
 .idea/
 *.code-workspace
 
-# OS files
-Thumbs.db
-.DS_Store
-
 # Backup files
 *.bak
 *.backup
-*.original
+
