@@ -18,18 +18,6 @@ fi
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
-# Detect Docker Compose command (V2 uses "docker compose", V1 uses "docker-compose")
-if docker compose version >/dev/null 2>&1; then
-    DOCKER_COMPOSE="docker compose"
-    echo "[*] Detected Docker Compose V2"
-elif docker-compose --version >/dev/null 2>&1; then
-    DOCKER_COMPOSE="docker-compose"
-    echo "[*] Detected Docker Compose V1"
-else
-    echo "[!] Docker Compose not found. Please install docker-compose."
-    exit 1
-fi
-
 # Check Docker
 if ! docker ps >/dev/null 2>&1; then
     echo "[!] Docker is not running. Please start Docker first."
@@ -41,13 +29,13 @@ echo "[*] This deployment uses SIMULATION (safe for any Docker version)"
 echo ""
 
 # Stop existing containers
-cd "$SCRIPT_DIR/../../lab"
+cd "$SCRIPT_DIR/lab"
 echo "[*] Stopping existing containers..."
-$DOCKER_COMPOSE down 2>/dev/null
+docker compose down 2>/dev/null
 
 # Start containers
 echo "[*] Starting lab containers..."
-$DOCKER_COMPOSE up -d --build
+docker compose up -d
 
 if [ $? -ne 0 ]; then
     echo "[!] Failed to start containers."
@@ -128,8 +116,8 @@ echo "  • Root: $ROOT_FLAG"
 echo ""
 echo "💾 Flags saved to: $FLAGS_FILE"
 echo ""
-echo "🛑 To stop: cd $SCRIPT_DIR/../../lab && $DOCKER_COMPOSE down"
-echo "🔄 To reset: sudo $SCRIPT_DIR/../reset-lab.sh"
+echo "🛑 To stop: cd $SCRIPT_DIR/lab && docker compose down"
+echo "🔄 To reset: sudo $SCRIPT_DIR/reset-lab.sh"
 echo ""
 echo "=========================================="
 echo "Lab created by Natnael Tariku"

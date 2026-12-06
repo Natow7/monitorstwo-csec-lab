@@ -17,7 +17,7 @@ sudo ./deploy-lab-vulnerable.sh
 
 ### Access
 - **Web:** http://localhost:8080/cacti/
-- **Credentials:** admin / admin123
+- **Credentials:** admin / admin (Cacti may prompt a password change on first login)
 
 ---
 
@@ -103,6 +103,11 @@ whoami  # root
 ```
 
 **Expected**: Root shell in container
+
+**🏁 FLAG 2 (Windows / simulated mode):** `/root/flag_root.txt`
+(On Linux **vulnerable mode**, this step is skipped — the real host-level
+capture after the genuine CVE-2021-41091 escape is `/root/root.txt` on the
+host instead, reached in Phase 9.)
 
 ---
 

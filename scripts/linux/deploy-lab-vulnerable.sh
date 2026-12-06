@@ -32,20 +32,6 @@ fi
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
-# Detect Docker Compose command (V2 uses "docker compose", V1 uses "docker-compose")
-detect_docker_compose() {
-    if docker compose version >/dev/null 2>&1; then
-        DOCKER_COMPOSE="docker compose"
-        echo "[*] Detected Docker Compose V2"
-    elif docker-compose --version >/dev/null 2>&1; then
-        DOCKER_COMPOSE="docker-compose"
-        echo "[*] Detected Docker Compose V1"
-    else
-        echo "[!] Docker Compose not found. Please install docker-compose."
-        exit 1
-    fi
-}
-
 echo ""
 echo "=============================================="
 echo "STEP 1: Installing Vulnerable Docker 20.10.8"
@@ -119,16 +105,13 @@ echo "STEP 2: Deploying Lab Environment"
 echo "=============================================="
 echo ""
 
-# Detect Docker Compose version
-detect_docker_compose
-
 # Stop existing containers
-cd "$SCRIPT_DIR/../../lab"
-$DOCKER_COMPOSE down 2>/dev/null
+cd "$SCRIPT_DIR/lab"
+docker compose down 2>/dev/null
 
 # Start containers
 echo "[*] Starting lab containers..."
-$DOCKER_COMPOSE up -d --build
+docker compose up -d
 
 if [ $? -ne 0 ]; then
     echo "[!] Failed to start containers."

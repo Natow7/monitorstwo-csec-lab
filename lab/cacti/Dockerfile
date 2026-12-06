@@ -21,7 +21,9 @@ RUN rm -f /etc/apt/sources.list.d/* \
        snmp rrdtool default-mysql-client \
        git curl \
        libcap2-bin \
-    && rm -rf /var/lib/apt/lists/*# Configure PHP settings required by Cacti.
+    && rm -rf /var/lib/apt/lists/*
+
+# Configure PHP settings required by Cacti.
 RUN printf '%s\n' \
     'memory_limit = 512M' \
     'max_execution_time = 60' \

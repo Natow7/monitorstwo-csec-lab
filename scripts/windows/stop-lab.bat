@@ -5,7 +5,7 @@ echo Stopping MonitorsTwo CSEC Lab...
 echo.
 
 cd /d "%~dp0..\lab"
-docker-compose stop
+docker compose stop
 
 if %errorlevel% equ 0 (
     echo.

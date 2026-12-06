@@ -88,9 +88,10 @@ sudo ./scripts/linux/deploy-lab-vulnerable.sh
 ⚠️ Downgrades Docker to 20.10.8 system-wide
 
 ### Access Lab
-- **URL:** http://localhost:8080/cacti/
-- **Login:** admin / admin123
+- **URL:** http://localhost:8080/cacti/ (or `http://<your-LAN-IP>:8080/cacti/` for attendees on the same network — find your IP with `ipconfig` on Windows or `ip a` on Linux)
+- **Login:** admin / admin (Cacti may prompt you to set a new password on first login — that's expected)
 - **Wait 60-90 seconds** for full initialization
+- **Windows:** the first time the container exposes port 8080, Windows Defender Firewall may prompt to allow it — choose "Allow access" (at least for Private networks) so club members' laptops can reach it
 
 ---
 
@@ -147,8 +148,7 @@ docker-compose restart  # Windows: without sudo
 │       └── reset-lab.sh
 └── lab/
     ├── docker-compose.yml        # Container orchestration
-    ├── cacti/                    # Cacti Dockerfile & configs
-    └── backups/                  # Database SQL
+    └── cacti/                    # Cacti Dockerfile & configs
 ```
 
 ---
@@ -166,7 +166,7 @@ docker-compose restart  # Windows: without sudo
 
 | Service | Username | Password |
 |---------|----------|----------|
-| Cacti Web | admin | admin123 |
+| Cacti Web | admin | admin |
 | MySQL | root | root_cacti |
 | SSH (marcus) | marcus | funkymonkey |
 

@@ -5,7 +5,7 @@ echo Starting MonitorsTwo CSEC Lab...
 echo.
 
 cd /d "%~dp0..\lab"
-docker-compose start
+docker compose start
 
 if %errorlevel% equ 0 (
     echo.
