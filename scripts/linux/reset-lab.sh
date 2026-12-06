@@ -15,15 +15,25 @@ fi
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
+# Detect Docker Compose command
+if docker compose version >/dev/null 2>&1; then
+    DOCKER_COMPOSE="docker compose"
+elif docker-compose --version >/dev/null 2>&1; then
+    DOCKER_COMPOSE="docker-compose"
+else
+    echo "[!] Docker Compose not found!"
+    exit 1
+fi
+
 echo "[*] Stopping lab..."
-cd "$SCRIPT_DIR/lab"
-docker-compose down
+cd "$SCRIPT_DIR/../../lab"
+$DOCKER_COMPOSE down
 
 echo "[*] Cleaning up..."
 docker volume prune -f >/dev/null 2>&1
 
 echo "[*] Restarting lab..."
-docker-compose up -d
+$DOCKER_COMPOSE up -d
 
 echo "[*] Waiting..."
 sleep 15

@@ -15,8 +15,18 @@ fi
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
+# Detect Docker Compose command
+if docker compose version >/dev/null 2>&1; then
+    DOCKER_COMPOSE="docker compose"
+elif docker-compose --version >/dev/null 2>&1; then
+    DOCKER_COMPOSE="docker-compose"
+else
+    echo "[!] Docker Compose not found!"
+    exit 1
+fi
+
 # Check if already deployed
-if [ ! -f "$SCRIPT_DIR/lab/docker-compose.yml" ]; then
+if [ ! -f "$SCRIPT_DIR/../../lab/docker-compose.yml" ]; then
     echo "[!] Lab not deployed yet!"
     echo ""
     echo "First run deployment:"
@@ -25,10 +35,10 @@ if [ ! -f "$SCRIPT_DIR/lab/docker-compose.yml" ]; then
     exit 1
 fi
 
-cd "$SCRIPT_DIR/lab"
+cd "$SCRIPT_DIR/../../lab"
 
 # Check if containers exist
-if ! docker-compose ps | grep -q "lab-cacti-portable"; then
+if ! $DOCKER_COMPOSE ps | grep -q "lab-cacti-portable"; then
     echo "[!] Lab containers not found!"
     echo ""
     echo "Run deployment first:"
@@ -38,13 +48,13 @@ if ! docker-compose ps | grep -q "lab-cacti-portable"; then
 fi
 
 echo "[*] Starting lab containers..."
-docker-compose start
+$DOCKER_COMPOSE start
 
 echo "[*] Waiting for services to initialize..."
 sleep 10
 
 # Check if services are running
-if docker-compose ps | grep -q "Up"; then
+if $DOCKER_COMPOSE ps | grep -q "Up"; then
     echo ""
     echo "=========================================="
     echo "         Lab Started Successfully!"
@@ -60,6 +70,6 @@ if docker-compose ps | grep -q "Up"; then
 else
     echo ""
     echo "[!] Failed to start lab. Check Docker logs:"
-    echo "    docker-compose -f lab/docker-compose.yml logs"
+    echo "    $DOCKER_COMPOSE -f ../../lab/docker-compose.yml logs"
     exit 1
 fi

@@ -15,10 +15,20 @@ fi
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
-cd "$SCRIPT_DIR/lab"
+# Detect Docker Compose command
+if docker compose version >/dev/null 2>&1; then
+    DOCKER_COMPOSE="docker compose"
+elif docker-compose --version >/dev/null 2>&1; then
+    DOCKER_COMPOSE="docker-compose"
+else
+    echo "[!] Docker Compose not found!"
+    exit 1
+fi
+
+cd "$SCRIPT_DIR/../../lab"
 
 echo "[*] Stopping lab containers..."
-docker-compose stop
+$DOCKER_COMPOSE stop
 
 echo ""
 echo "=========================================="
@@ -27,5 +37,5 @@ echo "=========================================="
 echo ""
 echo "🔄 To restart: sudo ./start-lab.sh"
 echo "🔄 To reset flags: sudo ./reset-lab.sh"
-echo "🗑️  To remove completely: cd lab && sudo docker-compose down"
+echo "🗑️  To remove completely: cd lab && sudo $DOCKER_COMPOSE down"
 echo "=========================================="
