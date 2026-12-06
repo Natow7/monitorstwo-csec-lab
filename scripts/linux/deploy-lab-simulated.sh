@@ -29,13 +29,13 @@ echo "[*] This deployment uses SIMULATION (safe for any Docker version)"
 echo ""
 
 # Stop existing containers
-cd "$SCRIPT_DIR/lab"
+cd "$SCRIPT_DIR/../../lab"
 echo "[*] Stopping existing containers..."
 docker compose down 2>/dev/null
 
 # Start containers
 echo "[*] Starting lab containers..."
-docker compose up -d
+docker compose up -d --build
 
 if [ $? -ne 0 ]; then
     echo "[!] Failed to start containers."
