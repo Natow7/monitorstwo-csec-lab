@@ -35,16 +35,19 @@ Database Dump → Crack Hash → SSH as marcus → Docker Escape → Host Root
 
 ```bash
 # Port scan
-nmap -sV -sC 127.0.0.1
+nmap -sV -sC <TARGET_IP>
 
 # Web enumeration
-gobuster dir -u http://127.0.0.1:8080 -w /usr/share/wordlists/dirb/common.txt
+gobuster dir -u http://<TARGET_IP>:8080 -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt
+
+# Or manually check common paths
+curl http://<TARGET_IP>:8080/cacti/
 
 # Identify Cacti version
-curl -s http://127.0.0.1:8080/cacti/ | grep -i version
+curl -s http://<TARGET_IP>:8080/cacti/ | grep -i version
 ```
 
-**Expected:** Cacti 1.2.22 on port 8080
+**Expected:** Cacti 1.2.22 on port 8080, accessible at `/cacti/`
 
 ---
 
