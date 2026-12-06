@@ -17,7 +17,8 @@ sudo ./deploy-lab-vulnerable.sh
 
 ### Access
 - **Web:** http://localhost:8080/cacti/
-- **Credentials:** admin / admin (Cacti may prompt a password change on first login)
+- **Credentials:** admin / admin
+- **Note:** Cacti forces a password change on first login. You can re-enter `admin` to keep it simple.
 
 ---
 

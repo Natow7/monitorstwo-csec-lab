@@ -89,7 +89,8 @@ sudo ./scripts/linux/deploy-lab-vulnerable.sh
 
 ### Access Lab
 - **URL:** http://localhost:8080/cacti/ (or `http://<your-LAN-IP>:8080/cacti/` for attendees on the same network — find your IP with `ipconfig` on Windows or `ip a` on Linux)
-- **Login:** admin / admin (Cacti may prompt you to set a new password on first login — that's expected)
+- **Login:** admin / admin
+- **Note:** Cacti forces a password change on first login. You can set a new password OR simply re-enter `admin` to keep it the same.
 - **Wait 60-90 seconds** for full initialization
 - **Windows:** the first time the container exposes port 8080, Windows Defender Firewall may prompt to allow it — choose "Allow access" (at least for Private networks) so club members' laptops can reach it
 
